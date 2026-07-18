@@ -33,6 +33,17 @@ describe("Vortex hosted SDK adapter", () => {
 			await fetchVortexPublicConfig(async () => response({}, 404)),
 		).toEqual({ enabled: false });
 		expect(parseVortexPublicConfig(enabledConfig)).toEqual(enabledConfig);
+		expect(
+			parseVortexPublicConfig({
+				enabled: true,
+				vortexOrigin: "http://vortex.localhost:8180",
+				sdkUrl: "http://vortex.localhost:8180/sdk/v1/vortex-game-sdk.js",
+			}),
+		).toEqual({
+			enabled: true,
+			vortexOrigin: "http://vortex.localhost:8180",
+			sdkUrl: "http://vortex.localhost:8180/sdk/v1/vortex-game-sdk.js",
+		});
 		expect(() =>
 			parseVortexPublicConfig({
 				...enabledConfig,

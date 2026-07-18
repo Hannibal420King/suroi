@@ -132,7 +132,12 @@ export function parseVortexPublicConfig(value: unknown): VortexPublicConfig {
 
 	const vortexOrigin = new URL(value.vortexOrigin);
 	const sdkUrl = new URL(value.sdkUrl);
-	const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
+	const localHosts = new Set([
+		"localhost",
+		"vortex.localhost",
+		"127.0.0.1",
+		"[::1]",
+	]);
 	const localHttp =
 		vortexOrigin.protocol === "http:" && localHosts.has(vortexOrigin.hostname);
 	const safeOrigin =
