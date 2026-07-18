@@ -62,7 +62,8 @@ LABEL org.opencontainers.image.title="Suroi for Vortex" \
       org.opencontainers.image.url="https://github.com/Hannibal420King/suroi" \
       org.opencontainers.image.licenses="GPL-3.0-only"
 
-RUN apk add --no-cache nginx \
+RUN apk upgrade --no-cache \
+    && apk add --no-cache nginx \
     && addgroup -g 10001 -S app \
     && adduser -u 10001 -S -D -H -G app app \
     && mkdir -p /app/client /app/common /app/config /app/runtime /app/server /usr/share/licenses/suroi \
@@ -76,7 +77,11 @@ COPY --chown=app:app --from=client-build /app/client/dist /app/client
 COPY --chown=app:app docker /app/runtime
 COPY --chown=app:app LICENSE VORTEX_SOURCE_AND_ATTRIBUTION.md /usr/share/licenses/suroi/
 
-RUN chmod 0555 /app/runtime/entrypoint.sh /app/runtime/healthcheck.sh
+# Esbuild is required only by the discarded client-build stage. Keeping its Go
+# binary in the runtime adds no capability and needlessly expands the scanner
+# and attack surface of the game-server image.
+RUN rm -rf /app/node_modules/@esbuild /app/node_modules/esbuild \
+    && chmod 0555 /app/runtime/entrypoint.sh /app/runtime/healthcheck.sh
 
 ENV NODE_ENV=production \
     SUROI_ROLE=gateway \
