@@ -224,7 +224,10 @@
       },
       {
         "name": "server-config",
-        "kind": "PERSISTENT"
+        "kind": "PERSISTENT",
+        "quotaBytes": "67108864",
+        "ownerUid": 10001,
+        "ownerGid": 10001
       },
       {
         "name": "server-tmp",
