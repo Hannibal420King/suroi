@@ -36,6 +36,7 @@ import type { TranslationKeys } from "./utils/translations/typings";
 import { CameraManager } from "./managers/cameraManager";
 import { isMobile } from "pixi.js";
 import pkg from "../../../package.json";
+import { prepareVortexMatch } from "./vortex";
 
 interface RegionInfo extends Region {
     readonly playerCount?: number
@@ -595,6 +596,7 @@ export async function setUpUI(): Promise<void> {
             }
         }
 
+        prepareVortexMatch(response.gameID);
         Game.connect(`${selectedRegion.gameAddress.replace("<gameID>", (response.gameID + selectedRegion.offset).toString())}/play?${params.toString()}`);
         ui.splashMsg.hide();
 

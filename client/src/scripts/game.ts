@@ -62,6 +62,7 @@ import { loadSpritesheets, SuroiSprite } from "./utils/pixi";
 import { translate, initTranslation } from "./utils/translations/translations";
 import { type TranslationKeys } from "./utils/translations/typings";
 import { Tween, type TweenOptions } from "./utils/tween";
+import { initializeVortexIntegration, trackVortexMatchJoined } from "./vortex";
 import { colord } from "colord";
 import type { DebugMenu } from "./utils/debugMenu";
 
@@ -679,6 +680,7 @@ export const Game = new (class Game {
             this.debugMenu.init();
         }
         await setUpUI();
+        await initializeVortexIntegration();
         await fetchServerData();
         this.gasRender = new GasRender(PIXI_SCALE);
         MapManager.init();
@@ -1054,6 +1056,8 @@ export const Game = new (class Game {
     };
 
     startGame(packet: JoinedData): void {
+        void trackVortexMatchJoined();
+
         // Sound which notifies the player that the
         // game started if page is out of focus.
         if (!document.hasFocus()) SoundManager.play("join_notification");

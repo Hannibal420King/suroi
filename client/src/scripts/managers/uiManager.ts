@@ -37,6 +37,7 @@ import { PerkManager } from "./perkManager";
 import { ScreenRecordManager } from "./screenRecordManager";
 import { SoundManager } from "./soundManager";
 import { pickRandomInArray } from "@common/utils/random";
+import { trackVortexMatchCompleted } from "../vortex";
 
 function safeRound(value: number): number {
     if (0 < value && value <= 1) return 1;
@@ -430,6 +431,7 @@ class UIManagerClass {
 
         const { rank, teammates } = packet;
         const won = rank === 1;
+        void trackVortexMatchCompleted(won);
         if (!won) {
             this.ui.btnSpectate.removeClass("btn-disabled").show();
             MapManager.indicator.setFrame("player_indicator_dead");

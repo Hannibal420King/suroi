@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.vscode
+.cache
+.npm
+node_modules
+client/dist
+server/dist
+common/dist
+tests/dist
+*.log
+.env
+.env.*
+vortex

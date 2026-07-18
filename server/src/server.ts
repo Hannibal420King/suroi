@@ -118,6 +118,7 @@ if (Cluster.isPrimary && require.main === module) {
         hostname: Config.hostname,
         port: Config.port,
         routes: {
+            "/healthz": () => Response.json({ status: "ok" }),
             "/api/serverInfo": async(req, res) => {
                 let punishment: PunishmentMessage | undefined;
                 if (new URLSearchParams(req.url.slice(req.url.indexOf("?"))).get("checkPunishments") === "true") {

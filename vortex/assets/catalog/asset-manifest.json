@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "game": {
+    "slug": "suroi",
+    "name": "Suroi"
+  },
+  "status": "complete-verified",
+  "assets": [
+    {
+      "kind": "ICON",
+      "filename": "icon.png",
+      "width": 1024,
+      "height": 1024,
+      "byteSize": 1698266,
+      "altText": "A small green island and orange supply crate sit inside a luminous cyan storm ring.",
+      "sha256": "e7d8916cc66b73dc08ef2f78488246358f7ad6704c96fc074d0871ceff5bae99",
+      "generationPrompt": "Create one completely original premium square game icon for the open-source top-down battle-royale game Suroi, without copying or imitating Surviv.io or any existing game art. Square 1:1 composition: a small stylized green island seen directly from above, encircled by a bright cyan storm ring, with one abstract orange supply crate and a few geometric trees, dark ocean background, crisp modern vector-like dimensional game art, high contrast and readable at small size, centered with generous safe padding for circular and rounded-square crops. No weapons, characters, or recognizable third-party assets required. Absolutely no words, letters, numbers, titles, logos, watermarks, borders, UI screenshots, brands, trademarks, or copied artwork. Suitable for final 1024x1024 PNG.",
+      "provenance": {
+        "type": "GENERATED_ORIGINAL",
+        "upstreamReference": null
+      },
+      "license": {
+        "identifier": "LicenseRef-Vortex-Generated-Original",
+        "copyrightHolder": "Hannibal420King",
+        "notes": "Project-owned original promotional artwork; no upstream Suroi or third-party game artwork was used."
+      }
+    },
+    {
+      "kind": "CARD",
+      "filename": "card.webp",
+      "width": 1536,
+      "height": 864,
+      "byteSize": 218588,
+      "altText": "A lush top-down island arena, player markers, and orange crates are enclosed by a cyan storm.",
+      "sha256": "cbac73c9abb69532a3183dbe5c224d686d6abe0d0c8b6b0d32495905bfbd87c5",
+      "generationPrompt": "Create one completely original cinematic 16:9 promotional card artwork for the open-source top-down battle-royale game Suroi, intended for final 1536x864 WebP, without copying or imitating Surviv.io or any existing game art. Direct overhead view of an original lush green island arena centered in dark blue ocean, bright cyan storm circle closing around geometric trees and rocks, several tiny abstract player markers, orange supply crates and a winding river, energetic tactical survival mood, polished premium stylized game art with centered focal island and safe crop margins. Absolutely no words, letters, numbers, titles, logos, Vortex branding, watermarks, borders, UI screenshots, recognizable brands, trademarks, or copied artwork.",
+      "provenance": {
+        "type": "GENERATED_ORIGINAL",
+        "upstreamReference": null
+      },
+      "license": {
+        "identifier": "LicenseRef-Vortex-Generated-Original",
+        "copyrightHolder": "Hannibal420King",
+        "notes": "Project-owned original promotional artwork; no upstream Suroi or third-party game artwork was used."
+      }
+    },
+    {
+      "kind": "HERO",
+      "filename": "hero.webp",
+      "width": 2048,
+      "height": 896,
+      "byteSize": 193660,
+      "altText": "A top-down island arena inside a cyan storm fills the right of a dark ocean banner.",
+      "sha256": "ce87c9655d066d0611002b216e24758bbcb0fd370b11579b274c592ddfad2478",
+      "generationPrompt": "Create one completely original ultra-wide hero banner for the open-source top-down battle-royale game Suroi, composed for final 2048x896 (16:7) WebP, without copying or imitating Surviv.io or any existing game art. Preserve the LEFT half as dark, low-detail deep-ocean negative space for title and controls. On the RIGHT third, show an original lush green battle-royale island from directly overhead, enclosed by a luminous cyan storm ring with geometric trees, rocks, a winding river, tiny abstract player markers and orange supply crates, premium polished stylized tactical energy and crisp safe cropping. Absolutely no words, letters, numbers, titles, logos, Vortex branding, watermarks, borders, UI screenshots, brands, trademarks, or copied artwork.",
+      "provenance": {
+        "type": "GENERATED_ORIGINAL",
+        "upstreamReference": null
+      },
+      "license": {
+        "identifier": "LicenseRef-Vortex-Generated-Original",
+        "copyrightHolder": "Hannibal420King",
+        "notes": "Project-owned original promotional artwork; no upstream Suroi or third-party game artwork was used."
+      }
+    },
+    {
+      "kind": "SCREENSHOT",
+      "filename": "screenshots/01.webp",
+      "width": 1920,
+      "height": 1080,
+      "byteSize": 68936,
+      "altText": "Live Suroi gameplay shows a player among dense trees, rocks, supply crates, and scattered loot.",
+      "sha256": "bedd08ffaf8c4a3e385d5619982ccc5fa4d343055241449d7acd8393e555c4c1",
+      "generationPrompt": null,
+      "provenance": {
+        "type": "REAL_GAMEPLAY_CAPTURE",
+        "upstreamReference": "http://127.0.0.1:38080/",
+        "capture": "Playwright at 1920x1080 from the running hardened vortex-v2 three-service stack"
+      },
+      "license": {
+        "identifier": "GPL-3.0-only",
+        "copyrightHolder": "Suroi contributors",
+        "notes": "Truthful gameplay capture from the GPL-3.0-only licensed Suroi fork; source and license notices remain in the repository."
+      }
+    },
+    {
+      "kind": "SCREENSHOT",
+      "filename": "screenshots/02.webp",
+      "width": 1920,
+      "height": 1080,
+      "byteSize": 65898,
+      "altText": "Live Suroi gameplay shows a player swimming through a rocky river between wooded banks and supply crates.",
+      "sha256": "c9baf021fd4357edb6f0a9ec952393294ca88eaacb7742b05e41e90b405ecd7c",
+      "generationPrompt": null,
+      "provenance": {
+        "type": "REAL_GAMEPLAY_CAPTURE",
+        "upstreamReference": "http://127.0.0.1:38080/",
+        "capture": "Playwright at 1920x1080 from the running hardened vortex-v2 three-service stack"
+      },
+      "license": {
+        "identifier": "GPL-3.0-only",
+        "copyrightHolder": "Suroi contributors",
+        "notes": "Truthful gameplay capture from the GPL-3.0-only licensed Suroi fork; source and license notices remain in the repository."
+      }
+    },
+    {
+      "kind": "SCREENSHOT",
+      "filename": "screenshots/03.webp",
+      "width": 1920,
+      "height": 1080,
+      "byteSize": 73906,
+      "altText": "A live Suroi match ends with the rank-one victory screen over a compound of vehicles, trees, and supply crates.",
+      "sha256": "da269659f7498cd2e4170f334c33bfead61182acf96786f63fbb3b69c4517f6d",
+      "generationPrompt": null,
+      "provenance": {
+        "type": "REAL_GAMEPLAY_CAPTURE",
+        "upstreamReference": "http://127.0.0.1:38080/",
+        "capture": "Playwright at 1920x1080 from the running hardened vortex-v2 three-service stack"
+      },
+      "license": {
+        "identifier": "GPL-3.0-only",
+        "copyrightHolder": "Suroi contributors",
+        "notes": "Truthful gameplay capture from the GPL-3.0-only licensed Suroi fork; source and license notices remain in the repository."
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+x-suroi-runtime: &suroi-runtime
+  image: suroi:vortex-v2
+  build:
+    context: .
+    target: runtime
+  user: "10001:10001"
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  client:
+    <<: *suroi-runtime
+    environment:
+      SUROI_ROLE: client
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,uid=10001,gid=10001
+    healthcheck:
+      test: ["CMD", "/app/runtime/healthcheck.sh"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    cpus: 0.25
+    mem_limit: 256m
+    pids_limit: 128
+
+  game-server:
+    <<: *suroi-runtime
+    environment:
+      SUROI_ROLE: server
+      SUROI_CONFIG_PATH: /app/config/config.json
+      SUROI_CONFIG_EXAMPLE_PATH: /app/runtime/config.production.json
+    volumes:
+      - suroi-config:/app/config
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=256m,uid=10001,gid=10001
+    healthcheck:
+      test: ["CMD", "/app/runtime/healthcheck.sh"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 15s
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 512
+
+  gateway:
+    <<: *suroi-runtime
+    environment:
+      SUROI_ROLE: gateway
+      VORTEX_PUBLIC_URL: ${VORTEX_PUBLIC_URL:-}
+      VORTEX_SDK_URL: ${VORTEX_SDK_URL:-}
+    depends_on:
+      client:
+        condition: service_healthy
+      game-server:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SUROI_PORT:-8080}:8080"
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m,uid=10001,gid=10001
+    healthcheck:
+      test: ["CMD", "/app/runtime/healthcheck.sh"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    cpus: 0.25
+    mem_limit: 128m
+    pids_limit: 128
+
+volumes:
+  suroi-config:

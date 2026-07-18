@@ -1,10 +1,22 @@
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import type { ConfigSchema } from "./config.d";
+import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-let configExists = existsSync("config.json");
-if (!configExists && existsSync("config.example.json")) {
-    writeFileSync("config.json", readFileSync("config.example.json", "utf8"));
-    configExists = true;
+const configPath = resolve(process.env.SUROI_CONFIG_PATH ?? "config.json");
+const examplePath = resolve(
+	process.env.SUROI_CONFIG_EXAMPLE_PATH ?? "config.example.json",
+);
+
+if (!existsSync(configPath)) {
+	if (!existsSync(examplePath)) {
+		throw new Error(
+			`Suroi config not found at ${configPath} and no template exists at ${examplePath}`,
+		);
+	}
+	mkdirSync(dirname(configPath), { recursive: true });
+	writeFileSync(configPath, readFileSync(examplePath, "utf8"));
 }
 
-import type { ConfigSchema } from "./config.d";
-export const Config = await import("../../config.json") as ConfigSchema;
+export const Config = JSON.parse(
+	readFileSync(configPath, "utf8"),
+) as ConfigSchema;

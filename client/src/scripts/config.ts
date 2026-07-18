@@ -1,13 +1,19 @@
 import { type TeamMode } from "@common/constants";
 import type { ModeName } from "@common/definitions/modes";
 
+const standaloneDevelopment = import.meta.env.DEV;
+const mainAddress = standaloneDevelopment ? "http://127.0.0.1:8000" : window.location.origin;
+const gameAddress = standaloneDevelopment
+    ? "ws://127.0.0.1:<gameID>"
+    : `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}/game/<gameID>`;
+
 export const Config = {
     regions: {
         dev: {
             name: "Local Server",
-            mainAddress: "http://127.0.0.1:8000",
-            gameAddress: "ws://127.0.0.1:<gameID>",
-            offset: 8001
+            mainAddress,
+            gameAddress,
+            offset: standaloneDevelopment ? 8001 : 0
         }/* ,
         na: {
             name: "North America",

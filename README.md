@@ -17,56 +17,87 @@
 </div>
 
 ## About
+
 Suroi is an open-source 2D battle royale game inspired by [surviv.io](https://survivio.fandom.com/wiki/Surviv.io_Wiki). It is currently a work in progress.
 
 ## Play the game!
+
 [suroi.io](https://suroi.io)
 
 ## Donate!
+
 Any amount helps! All donation money goes towards the game directly.
 
 [ko-fi.com/suroi](https://ko-fi.com/suroi)
 
 ## Join the Discord!
+
 [discord.suroi.io](https://discord.suroi.io)
 
 ## Installation and setup
+
 Start by installing [Git](https://git-scm.com/) and [Bun](https://bun.sh).
 
 Use the following command to clone the repo:
+
 ```sh
 git clone https://github.com/HasangerGames/suroi.git
 ```
 
 Enter the newly created `suroi` directory with this command:
+
 ```sh
 cd suroi
 ```
 
 Finally, run this command in the `suroi` directory to install dependencies:
+
 ```sh
 bun install
 ```
 
 ## Development
+
 To start the game locally, run the following command in the project root:
 
 ```sh
 bun dev
 ```
+
 Or, to see output from the server and client separately, you can use the `bun dev:server` and `bun dev:client` commands. (Both must be running simultaneously for the game to work.)
 
 To open the game, go to http://127.0.0.1:3000 in your browser.
 
 ## Production
+
 To build the client for production, run this command in the project root:
+
 ```sh
 bun build:client
 ```
 
 To start the game server, run this command:
+
 ```sh
 bun start
 ```
 
 Production builds are served using [NGINX](https://nginx.org). Visit [the wiki](https://github.com/HasangerGames/suroi/wiki/Self%E2%80%90hosting) for details on how to self-host.
+
+## Vortex v2 deployment
+
+The `vortex-v2` branch adds a production multi-service deployment without changing Suroi's gameplay architecture:
+
+- `gateway` exposes the WebSocket-capable HTTP entry point on port 8080.
+- `client` serves the production browser bundle internally on port 3000.
+- `game-server` runs Bun's main API/team socket on port 8000 and five game sockets on ports 8001 through 8005.
+- `server-config` persists `/app/config`; each service gets an isolated ephemeral `/tmp` mount and runs as UID/GID 10001 with a read-only root filesystem.
+
+Run the standalone stack with `docker compose up --build`. It is available at `http://127.0.0.1:8080` by default. Set `SUROI_PORT` to change the host port. Managed Vortex deployments inject `VORTEX_PUBLIC_URL` and `VORTEX_SDK_URL` into the gateway only; the public endpoint exposes no other environment values.
+
+The browser uses the Vortex-hosted SDK, app-scoped pairwise identity, automatic SDK heartbeat, recoverable reconnect state, explicit return-to-Vortex action, and two declared client-trust events:
+
+- `match.joined` after the Bun game server sends the Joined packet.
+- `match.completed` after the Bun game server sends the game-over result, with only the `won` boolean.
+
+The integration deliberately does not submit kills, damage, placement, high-value scores, or other anti-cheat-sensitive claims as browser events. See `VORTEX_SOURCE_AND_ATTRIBUTION.md` for source, GPL, and promotional-art details.

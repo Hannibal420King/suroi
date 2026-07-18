@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0",
+  "revision": 1,
+  "requiredScopes": [
+    "identity.basic",
+    "play.write",
+    "events.write",
+    "gamification.read",
+    "rewards.read"
+  ],
+  "optionalScopes": [],
+  "events": [
+    {
+      "key": "match.joined",
+      "version": 1,
+      "displayName": "Match joined",
+      "description": "The Suroi game server accepted the player into a match.",
+      "valueType": "COUNTER",
+      "aggregation": "SUM",
+      "source": "GAME_SESSION",
+      "attributes": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "key": "match.completed",
+      "version": 1,
+      "displayName": "Match completed",
+      "description": "The player received Suroi's server-authored game-over result.",
+      "valueType": "COUNTER",
+      "aggregation": "SUM",
+      "source": "GAME_SESSION",
+      "attributes": {
+        "type": "object",
+        "properties": {
+          "won": {
+            "type": "boolean"
+          }
+        },
+        "required": ["won"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "notificationTemplates": [],
+  "presenceStates": [],
+  "invitePaths": ["/"],
+  "deployment": {
+    "schemaVersion": "1.0",
+    "gateway": {
+      "service": "gateway",
+      "port": "http"
+    },
+    "services": [
+      {
+        "name": "client",
+        "image": {
+          "source": "APP"
+        },
+        "environment": {
+          "SUROI_ROLE": "client"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "containerPort": 3000,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          }
+        ],
+        "healthCheck": {
+          "protocol": "HTTP",
+          "port": "http",
+          "path": "/healthz",
+          "initialDelaySeconds": 3,
+          "intervalSeconds": 5,
+          "timeoutSeconds": 3,
+          "retries": 12
+        },
+        "resources": {
+          "cpuCores": 0.25,
+          "memoryMb": 256,
+          "pidsLimit": 128
+        },
+        "mounts": [
+          {
+            "volume": "client-tmp",
+            "target": "/tmp",
+            "readOnly": false
+          }
+        ],
+        "dependsOn": [],
+        "readOnlyRootfs": true,
+        "stopGraceSeconds": 15
+      },
+      {
+        "name": "game-server",
+        "image": {
+          "source": "APP"
+        },
+        "environment": {
+          "SUROI_ROLE": "server",
+          "SUROI_CONFIG_PATH": "/app/config/config.json",
+          "SUROI_CONFIG_EXAMPLE_PATH": "/app/runtime/config.production.json"
+        },
+        "ports": [
+          {
+            "name": "main",
+            "containerPort": 8000,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          },
+          {
+            "name": "game-0",
+            "containerPort": 8001,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          },
+          {
+            "name": "game-1",
+            "containerPort": 8002,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          },
+          {
+            "name": "game-2",
+            "containerPort": 8003,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          },
+          {
+            "name": "game-3",
+            "containerPort": 8004,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          },
+          {
+            "name": "game-4",
+            "containerPort": 8005,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          }
+        ],
+        "healthCheck": {
+          "protocol": "HTTP",
+          "port": "main",
+          "path": "/healthz",
+          "initialDelaySeconds": 10,
+          "intervalSeconds": 5,
+          "timeoutSeconds": 3,
+          "retries": 24
+        },
+        "resources": {
+          "cpuCores": 2,
+          "memoryMb": 2048,
+          "pidsLimit": 512
+        },
+        "mounts": [
+          {
+            "volume": "server-config",
+            "target": "/app/config",
+            "readOnly": false
+          },
+          {
+            "volume": "server-tmp",
+            "target": "/tmp",
+            "readOnly": false
+          }
+        ],
+        "dependsOn": [],
+        "readOnlyRootfs": true,
+        "stopGraceSeconds": 30
+      },
+      {
+        "name": "gateway",
+        "image": {
+          "source": "APP"
+        },
+        "environment": {
+          "SUROI_ROLE": "gateway"
+        },
+        "vortexEnvironment": true,
+        "ports": [
+          {
+            "name": "http",
+            "containerPort": 8080,
+            "protocol": "TCP",
+            "exposure": "INTERNAL"
+          }
+        ],
+        "healthCheck": {
+          "protocol": "HTTP",
+          "port": "http",
+          "path": "/healthz",
+          "initialDelaySeconds": 3,
+          "intervalSeconds": 5,
+          "timeoutSeconds": 3,
+          "retries": 12
+        },
+        "resources": {
+          "cpuCores": 0.25,
+          "memoryMb": 128,
+          "pidsLimit": 128
+        },
+        "mounts": [
+          {
+            "volume": "gateway-tmp",
+            "target": "/tmp",
+            "readOnly": false
+          }
+        ],
+        "dependsOn": ["client", "game-server"],
+        "readOnlyRootfs": true,
+        "stopGraceSeconds": 15
+      }
+    ],
+    "volumes": [
+      {
+        "name": "client-tmp",
+        "kind": "EPHEMERAL"
+      },
+      {
+        "name": "server-config",
+        "kind": "PERSISTENT"
+      },
+      {
+        "name": "server-tmp",
+        "kind": "EPHEMERAL"
+      },
+      {
+        "name": "gateway-tmp",
+        "kind": "EPHEMERAL"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "/app/server/config.schema.json",
+  "hostname": "0.0.0.0",
+  "port": 8000,
+  "map": "normal",
+  "teamMode": "solo",
+  "spawn": {
+    "mode": "default"
+  },
+  "minTeamsToStart": 2,
+  "maxPlayersPerGame": 80,
+  "maxGames": 5,
+  "roles": {}
+}
