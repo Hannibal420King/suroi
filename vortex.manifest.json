@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "revision": 3,
+  "revision": 4,
   "requiredScopes": [
     "identity.basic",
     "play.write",
@@ -81,9 +81,9 @@
           "retries": 12
         },
         "resources": {
-          "cpuCores": 0.25,
-          "memoryMb": 256,
-          "pidsLimit": 128
+          "cpuCores": 0.1,
+          "memoryMb": 64,
+          "pidsLimit": 32
         },
         "mounts": [
           {
@@ -154,9 +154,9 @@
           "retries": 24
         },
         "resources": {
-          "cpuCores": 2,
-          "memoryMb": 2048,
-          "pidsLimit": 512
+          "cpuCores": 1,
+          "memoryMb": 768,
+          "pidsLimit": 128
         },
         "mounts": [
           {
@@ -201,9 +201,9 @@
           "retries": 12
         },
         "resources": {
-          "cpuCores": 0.25,
-          "memoryMb": 128,
-          "pidsLimit": 128
+          "cpuCores": 0.1,
+          "memoryMb": 64,
+          "pidsLimit": 32
         },
         "mounts": [
           {
