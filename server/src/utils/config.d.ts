@@ -131,6 +131,23 @@ export interface ConfigSchema {
    */
   minTeamsToStart?: number;
   /**
+   * Optional server-owned practice opponents for a lone solo player. Practice bots have no network or platform identity and yield when another human joins.
+   */
+  practiceBots?: {
+    /**
+     * Whether practice bots may deploy in solo games.
+     */
+    enabled: boolean;
+    /**
+     * The number of opponents to deploy for a lone player.
+     */
+    count?: number;
+    /**
+     * How long to wait for another human before deploying practice opponents.
+     */
+    spawnDelayMs?: number;
+  };
+  /**
    * The maximum number of players that can join a game.
    */
   maxPlayersPerGame: number;

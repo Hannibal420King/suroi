@@ -14,13 +14,18 @@ import { Vec, type Vector } from "../../common/src/utils/vector";
 
 console.log("start");
 
+const integerEnvironment = (name: string, fallback: number): number => {
+    const value = Number(process.env[name]);
+    return Number.isInteger(value) && value >= 0 ? value : fallback;
+};
+
 const config = {
-    mainAddress: "http://127.0.0.1:8000",
-    gameAddress: "ws://127.0.0.1:<gameID>",
-    offset: 8001,
-    botCount: 70,
-    joinDelay: 10,
-    rejoinOnDeath: false
+    mainAddress: process.env.STRESS_MAIN_ADDRESS ?? "http://127.0.0.1:8000",
+    gameAddress: process.env.STRESS_GAME_ADDRESS ?? "ws://127.0.0.1:<gameID>",
+    offset: integerEnvironment("STRESS_GAME_PORT_OFFSET", 8001),
+    botCount: integerEnvironment("STRESS_BOT_COUNT", 70),
+    joinDelay: integerEnvironment("STRESS_JOIN_DELAY_MS", 10),
+    rejoinOnDeath: process.env.STRESS_REJOIN_ON_DEATH === "true"
 };
 
 const skins: readonly ReferenceTo<SkinDefinition>[] = Skins.definitions

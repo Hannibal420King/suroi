@@ -92,6 +92,7 @@ The `vortex-v2` branch adds a production multi-service deployment without changi
 - `client` serves the production browser bundle internally on port 3000.
 - `game-server` runs Bun's main API/team socket on port 8000 and five game sockets on ports 8001 through 8005.
 - `server-config` persists `/app/config`; each service gets an isolated ephemeral `/tmp` mount and runs as UID/GID 10001 with a read-only root filesystem.
+- In solo mode, one waiting human receives three server-owned practice opponents after eight seconds. They have no socket, Vortex identity, account, or progression record, and are removed if another human joins.
 
 Run the standalone stack with `docker compose up --build`. It is available at `http://127.0.0.1:8080` by default. Set `SUROI_PORT` to change the host port. Managed Vortex deployments inject `VORTEX_PUBLIC_URL` and `VORTEX_SDK_URL` into the gateway only; the public endpoint exposes no other environment values.
 
@@ -101,3 +102,7 @@ The browser uses the Vortex-hosted SDK, app-scoped pairwise identity, automatic 
 - `match.completed` after the Bun game server sends the game-over result, with only the `won` boolean.
 
 The integration deliberately does not submit kills, damage, placement, high-value scores, or other anti-cheat-sensitive claims as browser events. See `VORTEX_SOURCE_AND_ATTRIBUTION.md` for source, GPL, and promotional-art details.
+
+Practice matches are visibly labelled in the Vortex status panel and do not emit `match.completed`, so bot-backed wins cannot satisfy platform achievements, challenges, or leaderboards. Existing persistent `server-config` volumes do not need to be deleted: managed deployments set `SUROI_PRACTICE_BOTS_ENABLED`, `SUROI_PRACTICE_BOTS_COUNT`, and `SUROI_PRACTICE_BOTS_SPAWN_DELAY_MS` on the game-server service. Set the first value to `false` to disable this Vortex-specific fallback.
+
+For a bounded server smoke test, the existing stress client accepts `STRESS_BOT_COUNT`, `STRESS_JOIN_DELAY_MS`, `STRESS_MAIN_ADDRESS`, `STRESS_GAME_ADDRESS`, `STRESS_GAME_PORT_OFFSET`, and `STRESS_REJOIN_ON_DEATH`. These overrides keep production verification from launching the historical 70-client default.

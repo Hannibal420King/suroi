@@ -34,6 +34,9 @@ services:
       SUROI_ROLE: server
       SUROI_CONFIG_PATH: /app/config/config.json
       SUROI_CONFIG_EXAMPLE_PATH: /app/runtime/config.production.json
+      SUROI_PRACTICE_BOTS_ENABLED: "true"
+      SUROI_PRACTICE_BOTS_COUNT: "3"
+      SUROI_PRACTICE_BOTS_SPAWN_DELAY_MS: "8000"
     volumes:
       - suroi-config:/app/config
     tmpfs:

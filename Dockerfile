@@ -1,11 +1,3 @@
-FROM oven/bun:1.3.3-alpine AS test
-
-WORKDIR /app
-
-COPY client/src/scripts/vortex.ts client/src/scripts/vortex.test.ts ./client/src/scripts/
-
-RUN bun test client/src/scripts/vortex.test.ts
-
 FROM oven/bun:1.3.3-alpine AS validation-dependencies
 
 WORKDIR /app
@@ -18,11 +10,18 @@ COPY tests/package.json ./tests/
 
 RUN bun install --frozen-lockfile --ignore-scripts
 
+FROM validation-dependencies AS test
+
+COPY . .
+
+RUN bun run test:practice-bots
+
 FROM validation-dependencies AS typecheck
 
 COPY . .
 
-RUN bun run typecheck:vortex
+RUN bun run typecheck:vortex \
+    && bun run typecheck:practice-bots
 
 FROM oven/bun:1.3.3 AS bun-binary
 

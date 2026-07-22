@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "revision": 4,
+  "revision": 5,
   "requiredScopes": [
     "identity.basic",
     "play.write",
@@ -104,7 +104,10 @@
         "environment": {
           "SUROI_ROLE": "server",
           "SUROI_CONFIG_PATH": "/app/config/config.json",
-          "SUROI_CONFIG_EXAMPLE_PATH": "/app/runtime/config.production.json"
+          "SUROI_CONFIG_EXAMPLE_PATH": "/app/runtime/config.production.json",
+          "SUROI_PRACTICE_BOTS_ENABLED": "true",
+          "SUROI_PRACTICE_BOTS_COUNT": "3",
+          "SUROI_PRACTICE_BOTS_SPAWN_DELAY_MS": "8000"
         },
         "ports": [
           {

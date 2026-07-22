@@ -120,6 +120,8 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
 
     joined = false;
     disconnected = false;
+    /** Server-owned practice opponents never represent authenticated users. */
+    isPracticeBot = false;
 
     private _team?: Team;
     get team(): Team | undefined { return this._team; }

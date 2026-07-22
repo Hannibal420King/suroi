@@ -8,6 +8,11 @@
     "mode": "default"
   },
   "minTeamsToStart": 2,
+  "practiceBots": {
+    "enabled": true,
+    "count": 3,
+    "spawnDelayMs": 8000
+  },
   "maxPlayersPerGame": 80,
   "maxGames": 5,
   "roles": {}

@@ -160,6 +160,31 @@ describe("Vortex hosted SDK adapter", () => {
 		).toBe(true);
 	});
 
+	test("suppresses completion telemetry for server-owned practice matches", async () => {
+		const tracked: string[] = [];
+		const connector = createVortexConnector({
+			fetcher: async () => response(enabledConfig),
+			loadModule: async () => ({
+				createVortexGameClient: () => ({
+					auth: { context: async () => context },
+					events: {
+						track: (key: string) => void tracked.push(key),
+						flush: async () => undefined,
+					},
+					play: { end: async () => undefined },
+					navigation: { returnToVortex: () => undefined },
+				}),
+			}),
+		});
+
+		connector.prepareMatch(0);
+		expect(await connector.trackMatchJoined()).toBe(true);
+		expect(connector.markPracticeMatch()).toBe(true);
+		expect(connector.isPracticeMatch()).toBe(true);
+		expect(await connector.trackMatchCompleted(true)).toBe(false);
+		expect(tracked).toEqual(["match.joined"]);
+	});
+
 	test("flushes, explicitly ends, then returns to Vortex", async () => {
 		const order: string[] = [];
 		const connector = createVortexConnector({

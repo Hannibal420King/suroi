@@ -22,6 +22,10 @@
   &[data-state="error"] {
     border-color: rgb(255 174 62 / 55%);
   }
+
+  &[data-mode="practice"] {
+    border-color: rgb(255 174 62 / 55%);
+  }
 }
 
 .vortex-status__brand {
@@ -36,6 +40,17 @@
   min-width: 0;
   max-width: 180px;
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vortex-status__mode {
+  padding: 3px 6px;
+  border: 1px solid rgb(255 174 62 / 38%);
+  border-radius: 999px;
+  background: rgb(116 62 29 / 62%);
+  color: #ffd8a3;
+  font-size: 10px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -88,6 +103,12 @@
 
   .vortex-status__player {
     max-width: 104px;
+  }
+
+  .vortex-status__mode {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .vortex-status__action {

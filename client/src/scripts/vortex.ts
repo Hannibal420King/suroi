@@ -92,6 +92,7 @@ interface MatchCheckpoint {
 	readonly token: string;
 	joined: boolean;
 	completed: boolean;
+	practice: boolean;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -257,8 +258,17 @@ export function createVortexConnector(
 			token: `${gameId}:${dependencies.uuid()}`,
 			joined: false,
 			completed: false,
+			practice: false,
 		};
 	};
+
+	const markPracticeMatch = (): boolean => {
+		if (!currentMatch || currentMatch.practice) return false;
+		currentMatch.practice = true;
+		return true;
+	};
+
+	const isPracticeMatch = (): boolean => currentMatch?.practice === true;
 
 	const trackOnce = (
 		session: VortexSession,
@@ -309,6 +319,7 @@ export function createVortexConnector(
 	};
 
 	const trackMatchCompleted = async (won: boolean): Promise<boolean> => {
+		if (currentMatch?.practice) return false;
 		const session = await connect();
 		if (!session || !currentMatch?.joined || currentMatch.completed)
 			return false;
@@ -342,6 +353,8 @@ export function createVortexConnector(
 		connect,
 		retry,
 		prepareMatch,
+		markPracticeMatch,
+		isPracticeMatch,
 		trackMatchJoined,
 		trackMatchCompleted,
 		quit,
@@ -368,6 +381,11 @@ const mountPanel = (): HTMLDivElement => {
 	player.className = "vortex-status__player";
 	player.dataset.vortexPlayer = "";
 
+	const mode = document.createElement("span");
+	mode.className = "vortex-status__mode";
+	mode.dataset.vortexMode = "";
+	mode.hidden = true;
+
 	const retry = document.createElement("button");
 	retry.className = "vortex-status__action";
 	retry.dataset.vortexRetry = "";
@@ -382,7 +400,7 @@ const mountPanel = (): HTMLDivElement => {
 	exit.textContent = "Return to Vortex";
 	exit.hidden = true;
 
-	panel.append(brand, player, retry, exit);
+	panel.append(brand, player, mode, retry, exit);
 	document.body.append(panel);
 	return panel;
 };
@@ -413,6 +431,17 @@ const renderConnected = (session: VortexSession): void => {
 	if (retry) retry.hidden = true;
 	if (exit) exit.hidden = false;
 	applyPlayerIdentity(session);
+	if (vortexConnector.isPracticeMatch()) renderPracticeMode();
+};
+
+const renderPracticeMode = (): void => {
+	if (!panel) return;
+	panel.dataset.mode = "practice";
+	const mode = panel.querySelector<HTMLElement>("[data-vortex-mode]");
+	if (mode) {
+		mode.hidden = false;
+		mode.textContent = "Practice · progression paused";
+	}
 };
 
 const renderConnectionError = (): void => {
@@ -469,6 +498,9 @@ export function initializeVortexIntegration(): Promise<void> {
 
 export const prepareVortexMatch = (gameId: number): void =>
 	vortexConnector.prepareMatch(gameId);
+export const markVortexPracticeMatch = (): void => {
+	if (vortexConnector.markPracticeMatch()) renderPracticeMode();
+};
 export const trackVortexMatchJoined = (): Promise<boolean> =>
 	vortexConnector.trackMatchJoined();
 export const trackVortexMatchCompleted = (won: boolean): Promise<boolean> =>

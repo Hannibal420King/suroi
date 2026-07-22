@@ -157,6 +157,30 @@
             "type": "number",
             "minimum": 0
         },
+        "practiceBots": {
+            "description": "Optional server-owned practice opponents for a lone solo player. Practice bots have no network or platform identity and yield when another human joins.",
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "description": "Whether practice bots may deploy in solo games.",
+                    "type": "boolean"
+                },
+                "count": {
+                    "description": "The number of opponents to deploy for a lone player.",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 8
+                },
+                "spawnDelayMs": {
+                    "description": "How long to wait for another human before deploying practice opponents.",
+                    "type": "integer",
+                    "minimum": 1000,
+                    "maximum": 60000
+                }
+            },
+            "required": ["enabled"],
+            "additionalProperties": false
+        },
         "maxPlayersPerGame": {
             "description": "The maximum number of players that can join a game.",
             "type": "number",

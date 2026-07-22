@@ -22,6 +22,7 @@ import { Timeout } from "@common/utils/misc";
 import { DefinitionType } from "@common/utils/objectDefinitions";
 import { ObjectPool } from "@common/utils/objectPool";
 import { type ObjectsNetData } from "@common/utils/objectsSerializations";
+import { isPracticeBotName } from "@common/utils/practiceBots";
 import { random, randomFloat, randomRotation, randomVector } from "@common/utils/random";
 import { Vec, type Vector } from "@common/utils/vector";
 import { sound, type Sound } from "@pixi/sound";
@@ -62,7 +63,7 @@ import { loadSpritesheets, SuroiSprite } from "./utils/pixi";
 import { translate, initTranslation } from "./utils/translations/translations";
 import { type TranslationKeys } from "./utils/translations/typings";
 import { Tween, type TweenOptions } from "./utils/tween";
-import { initializeVortexIntegration, trackVortexMatchJoined } from "./vortex";
+import { initializeVortexIntegration, markVortexPracticeMatch, trackVortexMatchJoined } from "./vortex";
 import { colord } from "colord";
 import type { DebugMenu } from "./utils/debugMenu";
 
@@ -1269,6 +1270,7 @@ export const Game = new (class Game {
         this._lastUpdateTime = now;
 
         for (const { id, name, hasColor, nameColor, badge } of updateData.newPlayers ?? []) {
+            if (isPracticeBotName(name)) markVortexPracticeMatch();
             this.playerNames.set(id, {
                 name: name,
                 hasColor: hasColor,

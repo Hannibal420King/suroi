@@ -44,6 +44,7 @@ import { Player, type PlayerSocketData } from "./objects/player";
 import { Projectile, ProjectileParams } from "./objects/projectile";
 import { SyncedParticle } from "./objects/syncedParticle";
 import { PluginManager } from "./pluginManager";
+import { PracticeBotManager } from "./practiceBots";
 import { Team } from "./team";
 import { Config } from "./utils/config";
 import { Grid } from "./utils/grid";
@@ -59,6 +60,7 @@ export class Game implements GameData {
     readonly gas: Gas;
     readonly grid: Grid;
     readonly pluginManager = new PluginManager(this);
+    readonly practiceBots: PracticeBotManager;
 
     readonly modeName: ModeName;
     readonly mode: ModeDefinition;
@@ -191,6 +193,7 @@ export class Game implements GameData {
     }
 
     private _started = false;
+    get started(): boolean { return this._started; }
     private _stopped = false;
 
     startedTime = Number.MAX_VALUE; // Default of Number.MAX_VALUE makes it so games that haven't started yet are joined first
@@ -258,6 +261,7 @@ export class Game implements GameData {
         this.grid = new Grid(this, width, height);
         this.map = new GameMap(this, map, mapOptions);
         this.gas = new Gas(this);
+        this.practiceBots = new PracticeBotManager(this);
 
         this.pluginManager.emit("game_created", this);
         this.log(`Created in ${Date.now() - this._start} ms`);
@@ -461,6 +465,7 @@ export class Game implements GameData {
         this.gas.tick();
 
         // First loop over players: movement, animations, & actions
+        this.practiceBots.update();
         for (const player of this.livingPlayers) {
             player.update();
         }
@@ -844,6 +849,7 @@ export class Game implements GameData {
             }
         }
         this.pluginManager.emit("player_did_join", { player, joinPacket: packet });
+        this.practiceBots.onPlayerJoined(player);
     }
 
     removePlayer(player: Player, reason?: string): void {
@@ -940,6 +946,30 @@ export class Game implements GameData {
             // not a really big deal if we can't close the socket (when does this ever fail?)
         }
         this.pluginManager.emit("player_disconnect", player);
+        this.practiceBots.onPlayerRemoved(player);
+    }
+
+    despawnPracticeBot(player: Player): void {
+        if (!player.isPracticeBot || player.disconnected) return;
+
+        player.disconnected = true;
+        player.attacking = false;
+        player.activeItem.stopUse();
+        this.connectedPlayers.delete(player);
+        this.livingPlayers.delete(player);
+        removeFrom(this.spectatablePlayers, player);
+
+        if (this.grid.pool.has(player)) {
+            this.removeObject(player);
+            this.deletedPlayers.push(player.id);
+        }
+
+        this.aliveCountDirty = true;
+        this.updateGameData({ aliveCount: this.aliveCount });
+        if (this.aliveCount < 2) {
+            this.startTimeout?.kill();
+            this.startTimeout = undefined;
+        }
     }
 
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
